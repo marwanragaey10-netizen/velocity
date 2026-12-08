@@ -39,6 +39,24 @@ button:hover,button:focus-visible{background:var(--ink);color:#000;border-color:
 .car dl{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:14px;justify-content:start}
 .car dt{color:var(--dim)}
 .note{color:var(--dim);font-size:13px;margin-top:22px}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.hint-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:hintPulse 1.8s infinite}
+@keyframes hintPulse{0%{box-shadow:0 0 0 0 rgba(212,20,28,.6)}100%{box-shadow:0 0 0 10px rgba(212,20,28,0)}}
+.hint+.cars{margin-top:18px}
+.car::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.car.on::before{transform:scaleX(1)}
+.car:hover{transform:translateY(-4px)}
+.car:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.car .sw{position:absolute;top:34px;right:28px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.06);transition:.4s}
+.car.on .sw,.car:hover .sw{border-color:#fff;box-shadow:0 0 0 4px rgba(212,20,28,.35)}
+.car .pick{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:.4s}
+.car .pick::after{content:"Select paint \2192"}
+.car:hover .pick{border-color:#fff}
+.car.on .pick{background:var(--red);border-color:var(--red)}
+.car.on .pick::after{content:"\2713  Selected"}
+@media (max-width:760px){.car .sw{top:26px;right:4px}}
+@media (prefers-reduced-motion:reduce){.hint-dot{animation:none}.car:hover{transform:none}}
+
 .eng{align-items:flex-end;text-align:right}
 .eng .row{max-width:46ch;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
 .eng .row h3{font:500 17px 'Unbounded',sans-serif;margin-bottom:6px}
@@ -77,11 +95,12 @@ h1{font-size:clamp(40px,6.6vw,112px)}
 <section id="philosophy" class="phil"><h2>POWER IS NOT JUST MEASURED. IT IS EXPERIENCED.</h2>
 <p>A number on a spec sheet says what a car can do. It says nothing about the pull in your chest at the first corner. We build for that moment.</p></section>
 <section id="collection"><h2>THE COLLECTION</h2>
-<div class="cars">
-<button class="car on" data-c="#0b0b0e"><h3>VELOCITY GT</h3><p>The grand tourer. Long range, low drag, quiet at speed.</p><dl><dt>Power</dt><dd>640 hp</dd><dt>0–100 km/h</dt><dd>3.1 s</dd><dt>Top speed</dt><dd>330 km/h</dd></dl></button>
-<button class="car" data-c="#8a0e14"><h3>VELOCITY RS</h3><p>Track-focused. Active aero and a lighter carbon shell.</p><dl><dt>Power</dt><dd>780 hp</dd><dt>0–100 km/h</dt><dd>2.7 s</dd><dt>Top speed</dt><dd>345 km/h</dd></dl></button>
-<button class="car" data-c="#9ea3ab"><h3>VELOCITY ONE</h3><p>The halo car. Hybrid-electric, built in a run of 99.</p><dl><dt>Power</dt><dd>1,020 hp</dd><dt>0–100 km/h</dt><dd>2.2 s</dd><dt>Top speed</dt><dd>372 km/h</dd></dl></button>
-</div><p class="note">VELOCITY GT, RS and ONE are fictional concept vehicles. Select one to change the car's paint.</p></section>
+<p class="hint"><span class="hint-dot"></span>Choose a model to repaint the car</p>
+<div class="cars" role="radiogroup" aria-label="Choose a model to repaint the car">
+<button class="car on" data-c="#0b0b0e" role="radio" aria-checked="true"><span class="sw" style="background:#0b0b0e" aria-hidden="true"></span><h3>VELOCITY GT</h3><p>The grand tourer. Long range, low drag, quiet at speed.</p><dl><dt>Power</dt><dd>640 hp</dd><dt>0–100 km/h</dt><dd>3.1 s</dd><dt>Top speed</dt><dd>330 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
+<button class="car" data-c="#8a0e14" role="radio" aria-checked="false"><span class="sw" style="background:#8a0e14" aria-hidden="true"></span><h3>VELOCITY RS</h3><p>Track-focused. Active aero and a lighter carbon shell.</p><dl><dt>Power</dt><dd>780 hp</dd><dt>0–100 km/h</dt><dd>2.7 s</dd><dt>Top speed</dt><dd>345 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
+<button class="car" data-c="#9ea3ab" role="radio" aria-checked="false"><span class="sw" style="background:#9ea3ab" aria-hidden="true"></span><h3>VELOCITY ONE</h3><p>The halo car. Hybrid-electric, built in a run of 99.</p><dl><dt>Power</dt><dd>1,020 hp</dd><dt>0–100 km/h</dt><dd>2.2 s</dd><dt>Top speed</dt><dd>372 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
+</div><p class="note">VELOCITY GT, RS and ONE are fictional concept vehicles. Tap any model to change the car's paint.</p></section>
 <section id="engineering" class="eng"><h2>ENGINEERING</h2>
 <div class="row"><h3>Aerodynamics</h3><p>A flat floor and a rear diffuser keep the car planted as speed climbs.</p></div>
 <div class="row"><h3>Performance</h3><p>Power is delivered through a rear-biased drivetrain tuned for traction.</p></div>
@@ -154,8 +173,11 @@ const NM=['Front','Profile','Rear','Design','Finale'],rail=$('#rail');rail.inner
 function setRail(p){let b=0,d=9;for(let i=0;i<5;i++){const x=Math.abs(p-KF[i][0]);if(x<d){d=x;b=i}}if(b!==ri){ri=b;[].forEach.call(rail.children,(e,j)=>e.classList.toggle('on',j===b));rail.lastChild.textContent=NM[b]}}
 const st={p:0},m={x:0,y:0},sm={x:0,y:0},T=new THREE.Vector3(),Q=new THREE.Vector3();
 ScrollTrigger.create({trigger:document.body,start:'top top',end:'bottom bottom',scrub:reduce?true:1.2,onUpdate:s=>st.p=s.progress});
-document.querySelectorAll('.car').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.car').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-const c=new THREE.Color(b.dataset.c);paintMats.forEach(q=>gsap.to(q.color,{r:c.r,g:c.g,b:c.b,duration:.8}))}));
+const carBtns=[...document.querySelectorAll('.car')];let carUser=false,carTimer=null,carIdx=0;
+function pickCar(b){carBtns.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b?'true':'false')});carIdx=carBtns.indexOf(b);const c=new THREE.Color(b.dataset.c);paintMats.forEach(q=>gsap.to(q.color,{r:c.r,g:c.g,b:c.b,duration:.8}))}
+function stopCarDemo(){clearInterval(carTimer);carTimer=null}
+carBtns.forEach(b=>b.addEventListener('click',()=>{carUser=true;stopCarDemo();pickCar(b)}));
+if(!reduce&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>{if(carUser)return;if(e.isIntersecting&&e.intersectionRatio>=.35){if(!carTimer)carTimer=setInterval(()=>pickCar(carBtns[(carIdx+1)%carBtns.length]),2500)}else stopCarDemo()}),{threshold:[0,.35]}).observe(document.querySelector('.cars'))}
 addEventListener('pointermove',e=>{m.x=e.clientX/innerWidth-.5;m.y=e.clientY/innerHeight-.5},{passive:true});
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<=800?52:36;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
