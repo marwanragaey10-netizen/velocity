@@ -80,7 +80,8 @@ h1{font-size:clamp(40px,6.6vw,112px)}
 #rail span{writing-mode:vertical-rl;font-size:12px;color:#c4c6cc;margin-top:8px}
 @media(max-width:800px){#rail{display:none}#top h1{font-size:11vw}#top{justify-content:flex-start;padding-top:14vh}.sp{display:block;height:38vh}#top .btns{flex-direction:column}#top .btns button{width:100%;padding:15px 20px}}
 @media(max-width:800px) and (max-height:640px){.sp{height:30vh}}
-</style></head>
+</style><style id="ri3o-demo-pill">.demo-pill{position:fixed;z-index:25;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(10,10,12,.86);color:#f3f0eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1.2 Inter,system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(243,240,235,.18)}.demo-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a1f;flex:none}.demo-pill:hover,.demo-pill:focus-visible{border-color:rgba(243,240,235,.5);outline:none}@media(max-width:699px){.demo-pill .dp-x{display:none}}@media print{.demo-pill{display:none}}</style>
+</head>
 <body>
 <div id="load"><b>VELOCITY</b><div id="bar"><i></i></div></div>
 <div id="err"></div><canvas id="gl" aria-hidden="true"></canvas><div class="fade"></div>
@@ -109,7 +110,7 @@ h1{font-size:clamp(40px,6.6vw,112px)}
 <section id="experience" class="xp"><h2>BUILT TO BE EXPERIENCED.</h2><p class="sub">Every angle. Every detail. Pure performance.</p></section>
 <section id="enter" class="cta"><h2>THE ROAD IS YOURS.</h2><a class="btn p" href="#top">ENTER THE VELOCITY EXPERIENCE</a></section>
 </main>
-<footer><span>VELOCITY. A fictional concept brand.</span><span>Designed and built by RI3O Studio.</span></footer>
+<footer><span>VELOCITY. A fictional concept brand.</span><span>Designed and built by <a href="https://ri3ostudio.com" target="_blank" rel="noopener" style="color:inherit">RI3O Studio</a>.</span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -196,4 +197,6 @@ frame();
 if(!reduce){gsap.from('h1,.tag,#top .sub,#top .btns',{y:40,opacity:0,duration:1.4,stagger:.15,ease:'power3.out',delay:.8});
 gsap.utils.toArray('section:not(#top) > *').forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'}}))}
 })();
-</script></body></html>
+</script>
+<a class="demo-pill" href="https://ri3ostudio.com" target="_blank" rel="noopener" aria-label="Concept demo built by RI3O Studio. Not a real store. Opens ri3ostudio.com"><span>Concept demo<span class="dp-x"> · not a real store</span> · by RI3O Studio</span></a>
+</body></html>
