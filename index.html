@@ -81,15 +81,88 @@ h1{font-size:clamp(40px,6.6vw,112px)}
 @media(max-width:800px){#rail{display:none}#top h1{font-size:11vw}#top{justify-content:flex-start;padding-top:14vh}.sp{display:block;height:38vh}#top .btns{flex-direction:column}#top .btns button{width:100%;padding:15px 20px}}
 @media(max-width:800px) and (max-height:640px){.sp{height:30vh}}
 </style><style id="ri3o-demo-pill">.demo-pill{position:fixed;z-index:25;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(10,10,12,.86);color:#f3f0eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1.2 Inter,system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(243,240,235,.18)}.demo-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a1f;flex:none}.demo-pill:hover,.demo-pill:focus-visible{border-color:rgba(243,240,235,.5);outline:none}@media(max-width:699px){.demo-pill .dp-x{display:none}}@media print{.demo-pill{display:none}}</style>
+<style id="vfilm-css">
+main #film{position:relative;display:block;min-height:0;padding:0;height:620vh;z-index:6;background:#000}
+#film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#film .vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 55%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 35%)}
+#film .ft{position:absolute;left:6vw;bottom:16vh;max-width:min(640px,86vw);opacity:0;will-change:opacity,transform;pointer-events:none}
+#film .ft.r{left:auto;right:6vw;text-align:right}
+#film .ft.c{left:50%;transform:translateX(-50%);text-align:center;bottom:auto;top:40vh}
+#film .ey{font:500 12px 'Instrument Sans',sans-serif;letter-spacing:.32em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+#film .hd{font:300 clamp(34px,6vw,96px)/1 'Unbounded',sans-serif;letter-spacing:.01em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+#film .sm{color:#d2d4d9;margin-top:16px;font-size:16px;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+#film .stats{display:flex;gap:28px;margin-top:20px;font-size:14px;color:#d2d4d9;flex-wrap:wrap}
+#film .ft.r .stats{justify-content:flex-end}
+#film .stats b{display:block;font:500 22px 'Unbounded',sans-serif;color:var(--ink)}
+#film .hintf{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:#c4c6cc;transition:opacity .4s}
+#film .hintf i{width:1px;height:42px;background:linear-gradient(var(--red),transparent);animation:fdrop 1.8s infinite}
+@keyframes fdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#film .pg{position:absolute;left:6vw;right:6vw;bottom:3vh;height:1px;background:rgba(255,255,255,.14)}
+#film .pg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red)}
+#film .pg s{position:absolute;top:-3px;width:1px;height:7px;background:rgba(255,255,255,.35)}
+body.film-on #rail{opacity:0}
+#rail{transition:opacity .4s}
+#collection .film{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:4px 14px 4px 4px;border:1px solid var(--line);border-radius:99px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+#collection .film img{width:48px;height:27px;object-fit:cover;border-radius:99px}
+#collection .film:hover,#collection .film:focus-visible{border-color:var(--red);outline:none}
+@media(max-width:800px){main #film{height:520vh;padding:0}#film .ft{bottom:20vh}#film .ft.r{right:7vw;left:7vw;text-align:left}#film .ft.r .stats{justify-content:flex-start}#film .stats{gap:18px}#film .stats b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#film .hintf i{animation:none}}
+</style>
 </head>
 <body>
 <div id="load"><b>VELOCITY</b><div id="bar"><i></i></div></div>
 <div id="err"></div><canvas id="gl" aria-hidden="true"></canvas><div class="fade"></div>
 <div id="rail" aria-hidden="true"></div>
 <nav id="nav"><b>VELOCITY</b>
-<ul><li><a href="#collection">Collection</a></li><li><a href="#philosophy">Philosophy</a></li><li><a href="#engineering">Engineering</a></li><li><a href="#experience">Experience</a></li></ul>
+<ul><li><a href="#film">Film</a></li><li><a href="#collection">Collection</a></li><li><a href="#philosophy">Philosophy</a></li><li><a href="#engineering">Engineering</a></li><li><a href="#experience">Experience</a></li></ul>
 <a class="ex" href="#collection">Explore</a></nav>
 <main>
+<section id="film" aria-label="VELOCITY ONE, a scroll-driven film">
+<div class="stage"><canvas id="filmc" aria-hidden="true"></canvas><div class="vig"></div>
+<div class="ft" data-in=".0" data-out=".15"><div class="ey">Introducing VELOCITY ONE</div><div class="hd">THE CITY<br>IS WAITING.</div></div>
+<div class="ft r" data-in=".27" data-out=".45"><div class="ey">1,020 hp · hybrid-electric</div><div class="hd">BEYOND<br>THE LIMIT.</div><div class="stats"><span><b>2.2 s</b>0–100 km/h</span><span><b>372</b>km/h top speed</span></div></div>
+<div class="ft" data-in=".54" data-out=".71"><div class="ey">The halo car</div><div class="hd">VELOCITY ONE</div><p class="sm">Built in a run of 99.</p></div>
+<div class="ft c" data-in=".79" data-out=".93"><div class="hd">EVERY DETAIL.<br>ENGINEERED.</div></div>
+<div class="hintf"><span>SCROLL TO DRIVE</span><i></i></div>
+<div class="pg"><i></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div>
+</div></section>
+<script>
+(function(){
+var film=document.getElementById('film'),cv=document.getElementById('filmc'),cx=cv.getContext('2d');
+var mob=matchMedia('(max-width:800px)').matches||(navigator.connection&&navigator.connection.saveData);
+var N=mob?380:760,SEG=N/4,dir=mob?'film/m/':'film/d/',imgs=new Array(N),ready=new Array(N);
+function pad(i){return('000'+i).slice(-4)}
+// load order: coarse to fine so the whole film is scrubbable early
+var order=[],seen={};[32,16,8,4,2,1].forEach(function(s){for(var i=0;i<N;i+=s)if(!seen[i]){seen[i]=1;order.push(i)}});
+for(var i=0;i<N;i++)if(!seen[i])order.push(i);
+var q=0,active=0,MAX=6;
+function pump(){while(active<MAX&&q<order.length){(function(i){active++;var im=new Image();im.decoding='async';im.onload=function(){ready[i]=1;active--;dirty=1;pump()};im.onerror=function(){active--;pump()};im.src=dir+pad(i)+'.webp';imgs[i]=im})(order[q++])}}
+pump();
+function near(i){i=Math.max(0,Math.min(N-1,i));if(ready[i])return imgs[i];for(var d=1;d<N;d++){if(i-d>=0&&ready[i-d])return imgs[i-d];if(i+d<N&&ready[i+d])return imgs[i+d]}return null}
+var W=0,H=0,dpr=1;function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=1}
+addEventListener('resize',size);
+function cover(im,a){if(!im)return;var iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(cv.width/iw,cv.height/ih),w=iw*s,h=ih*s;cx.globalAlpha=a;cx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);cx.globalAlpha=1}
+var fts=[].slice.call(film.querySelectorAll('.ft')),hint=film.querySelector('.hintf'),bar=film.querySelector('.pg i');
+var target=0,cur=0,dirty=1,last=-1;
+function prog(){var r=film.getBoundingClientRect(),span=r.height-innerHeight;return span>0?Math.min(1,Math.max(0,-r.top/span)):0}
+function onScroll(){target=prog();var r=film.getBoundingClientRect();document.body.classList.toggle('film-on',r.bottom>innerHeight*.5);window.__filmCover=r.bottom>=innerHeight-1}
+addEventListener('scroll',onScroll,{passive:true});
+function draw(x){cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height);
+ var w=SEG*.045;var b=[SEG,2*SEG,3*SEG];
+ for(var k=0;k<3;k++){if(Math.abs(x-b[k])<w){var t=(x-(b[k]-w))/(2*w);
+   if(k==1){cover(near(Math.floor(x<b[k]?Math.min(x,b[k]-1):Math.max(x,b[k]))),Math.abs(x-b[k])/w);return}
+   cover(near(Math.floor(Math.min(x,b[k]-1))),1);cover(near(Math.floor(Math.max(x,b[k]))),t);return}}
+ cover(near(Math.round(x)),1)}
+function txt(p){fts.forEach(function(e){var a=+e.dataset.in,o=+e.dataset.out,f=.035,v=p<a||p>o?0:Math.min(1,(p-a)/f,(o-p)/f);if(a===0)v=p>o?0:Math.min(1,(o-p)/f);var c=e.classList.contains('c');e.style.opacity=v.toFixed(3);e.style.transform=(c?'translateX(-50%) ':'')+'translateY('+((1-v)*24).toFixed(1)+'px)'});
+ hint.style.opacity=p<.02?1:0;bar.style.width=(p*100).toFixed(2)+'%'}
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loop(){requestAnimationFrame(loop);if(document.hidden)return;var r=film.getBoundingClientRect();if(r.bottom<0&&!dirty)return;
+ cur+=(target-cur)*(reduce?1:.14);if(Math.abs(target-cur)<.00005)cur=target;
+ var x=cur*(N-1);if(Math.abs(x-last)>.01||dirty){draw(x);txt(cur);last=x;dirty=0}}
+size();onScroll();requestAnimationFrame(loop);
+})();
+</script>
 <section id="top"><h1>VELOCITY</h1><div class="tag">BEYOND THE LIMIT.</div>
 <div class="sp"></div><p class="sub">Engineered for those who refuse to stand still.</p>
 <div class="btns"><button class="p" data-go="#collection">EXPLORE THE COLLECTION</button><button data-go="#philosophy">DISCOVER VELOCITY</button></div></section>
@@ -101,7 +174,8 @@ h1{font-size:clamp(40px,6.6vw,112px)}
 <button class="car on" data-c="#0b0b0e" role="radio" aria-checked="true"><span class="sw" style="background:#0b0b0e" aria-hidden="true"></span><h3>VELOCITY GT</h3><p>The grand tourer. Long range, low drag, quiet at speed.</p><dl><dt>Power</dt><dd>640 hp</dd><dt>0–100 km/h</dt><dd>3.1 s</dd><dt>Top speed</dt><dd>330 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
 <button class="car" data-c="#8a0e14" role="radio" aria-checked="false"><span class="sw" style="background:#8a0e14" aria-hidden="true"></span><h3>VELOCITY RS</h3><p>Track-focused. Active aero and a lighter carbon shell.</p><dl><dt>Power</dt><dd>780 hp</dd><dt>0–100 km/h</dt><dd>2.7 s</dd><dt>Top speed</dt><dd>345 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
 <button class="car" data-c="#9ea3ab" role="radio" aria-checked="false"><span class="sw" style="background:#9ea3ab" aria-hidden="true"></span><h3>VELOCITY ONE</h3><p>The halo car. Hybrid-electric, built in a run of 99.</p><dl><dt>Power</dt><dd>1,020 hp</dd><dt>0–100 km/h</dt><dd>2.2 s</dd><dt>Top speed</dt><dd>372 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
-</div><p class="note">VELOCITY GT, RS and ONE are fictional concept vehicles. Tap any model to change the car's paint.</p></section>
+</div><a class="film" href="#film"><img src="film/one-thumb.webp" alt="" width="48" height="27">Watch the VELOCITY ONE film</a>
+<p class="note">VELOCITY GT, RS and ONE are fictional concept vehicles. Tap any model to change the car's paint.</p></section>
 <section id="engineering" class="eng"><h2>ENGINEERING</h2>
 <div class="row"><h3>Aerodynamics</h3><p>A flat floor and a rear diffuser keep the car planted as speed climbs.</p></div>
 <div class="row"><h3>Performance</h3><p>Power is delivered through a rear-biased drivetrain tuned for traction.</p></div>
@@ -173,7 +247,7 @@ function orbit(p){let i=0;while(i<KF.length-2&&p>KF[i+1][0])i++;const a=KF[i],b=
 const NM=['Front','Profile','Rear','Design','Finale'],rail=$('#rail');rail.innerHTML='<i></i><i></i><i></i><i></i><i></i><span></span>';let ri=-1;
 function setRail(p){let b=0,d=9;for(let i=0;i<5;i++){const x=Math.abs(p-KF[i][0]);if(x<d){d=x;b=i}}if(b!==ri){ri=b;[].forEach.call(rail.children,(e,j)=>e.classList.toggle('on',j===b));rail.lastChild.textContent=NM[b]}}
 const st={p:0},m={x:0,y:0},sm={x:0,y:0},T=new THREE.Vector3(),Q=new THREE.Vector3();
-ScrollTrigger.create({trigger:document.body,start:'top top',end:'bottom bottom',scrub:reduce?true:1.2,onUpdate:s=>st.p=s.progress});
+ScrollTrigger.create({trigger:'#top',start:'top top',endTrigger:document.body,end:'bottom bottom',scrub:reduce?true:1.2,onUpdate:s=>st.p=s.progress});
 const carBtns=[...document.querySelectorAll('.car')];let carUser=false,carTimer=null,carIdx=0;
 function pickCar(b){carBtns.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b?'true':'false')});carIdx=carBtns.indexOf(b);const c=new THREE.Color(b.dataset.c);paintMats.forEach(q=>gsap.to(q.color,{r:c.r,g:c.g,b:c.b,duration:.8}))}
 function stopCarDemo(){clearInterval(carTimer);carTimer=null}
@@ -185,7 +259,7 @@ addEventListener('resize',size);size();
 // text reveal: one orchestrated hero entrance, then scroll-linked section fades
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('main'));
 const clock=new THREE.Clock();let spin=0;
-function frame(){requestAnimationFrame(frame);if(document.hidden)return;const dt=clock.getDelta();
+function frame(){requestAnimationFrame(frame);if(document.hidden||window.__filmCover)return;const dt=clock.getDelta();
 sm.x+=(m.x-sm.x)*.05;sm.y+=(m.y-sm.y)*.05;
 const p=Math.min(st.p,.9999);orbit(p);setRail(p);
 const M=innerWidth<=800,mp=M?.1:.35;if(M){const hf=Math.atan(Math.tan(cam.fov*D/2)*cam.aspect),df=2.5*1.25/Math.sin(hf),L=Q.length();if(L<df)Q.multiplyScalar(df/L)}cam.position.set(Q.x+sm.x*mp,Q.y-sm.y*mp*.6,Q.z);cam.lookAt(T);
@@ -194,8 +268,8 @@ const k=Math.max(0,1-p/.12),W=innerWidth,H=innerHeight,mm=W<=800;cam.setViewOffs
 
 R.render(S,cam)}
 frame();
-if(!reduce){gsap.from('h1,.tag,#top .sub,#top .btns',{y:40,opacity:0,duration:1.4,stagger:.15,ease:'power3.out',delay:.8});
-gsap.utils.toArray('section:not(#top) > *').forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'}}))}
+if(!reduce){gsap.from('h1,.tag,#top .sub,#top .btns',{y:40,opacity:0,duration:1.4,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'#top',start:'top 75%'}});
+gsap.utils.toArray('section:not(#top):not(#film) > *').forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'}}))}
 })();
 </script>
 <a class="demo-pill" href="https://ri3ostudio.com" target="_blank" rel="noopener" aria-label="Concept demo built by RI3O Studio. Not a real store. Opens ri3ostudio.com"><span>Concept demo<span class="dp-x"> · not a real store</span> · by RI3O Studio</span></a>
