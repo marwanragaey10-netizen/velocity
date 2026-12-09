@@ -98,7 +98,7 @@ main #film{position:relative;display:block;min-height:0;padding:0;height:620vh;z
 #film .hintf{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:#c4c6cc;transition:opacity .4s}
 #film .hintf i{width:1px;height:42px;background:linear-gradient(var(--red),transparent);animation:fdrop 1.8s infinite}
 @keyframes fdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-#film .pg{position:absolute;left:6vw;right:6vw;bottom:3vh;height:1px;background:rgba(255,255,255,.14)}
+#film .pg{display:none;position:absolute;left:6vw;right:6vw;bottom:3vh;height:1px;background:rgba(255,255,255,.14)}
 #film .pg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red)}
 #film .pg s{position:absolute;top:-3px;width:1px;height:7px;background:rgba(255,255,255,.35)}
 body.film-on #rail{opacity:0}
