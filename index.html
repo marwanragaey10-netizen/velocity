@@ -172,9 +172,9 @@ size();onScroll();requestAnimationFrame(loop);
 <section id="collection"><h2>THE COLLECTION</h2>
 <p class="hint"><span class="hint-dot"></span>Choose a model to repaint the car</p>
 <div class="cars" role="radiogroup" aria-label="Choose a model to repaint the car">
-<button class="car" data-c="#3a3e45" role="radio" aria-checked="false"><span class="sw" style="background:#3a3e45" aria-hidden="true"></span><h3>VELOCITY GT</h3><p>The grand tourer. Long range, low drag, quiet at speed.</p><dl><dt>Power</dt><dd>640 hp</dd><dt>0–100 km/h</dt><dd>3.1 s</dd><dt>Top speed</dt><dd>330 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
+<button class="car on" data-c="#0b0b0e" role="radio" aria-checked="true"><span class="sw" style="background:#0b0b0e" aria-hidden="true"></span><h3>VELOCITY GT</h3><p>The grand tourer. Long range, low drag, quiet at speed.</p><dl><dt>Power</dt><dd>640 hp</dd><dt>0–100 km/h</dt><dd>3.1 s</dd><dt>Top speed</dt><dd>330 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
 <button class="car" data-c="#8a0e14" role="radio" aria-checked="false"><span class="sw" style="background:#8a0e14" aria-hidden="true"></span><h3>VELOCITY RS</h3><p>Track-focused. Active aero and a lighter carbon shell.</p><dl><dt>Power</dt><dd>780 hp</dd><dt>0–100 km/h</dt><dd>2.7 s</dd><dt>Top speed</dt><dd>345 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
-<button class="car on" data-c="#0b0b0e" role="radio" aria-checked="true"><span class="sw" style="background:#0b0b0e" aria-hidden="true"></span><h3>VELOCITY ONE</h3><p>The halo car. Hybrid-electric, built in a run of 99.</p><dl><dt>Power</dt><dd>1,020 hp</dd><dt>0–100 km/h</dt><dd>2.2 s</dd><dt>Top speed</dt><dd>372 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
+<button class="car" data-c="#9ea3ab" role="radio" aria-checked="false"><span class="sw" style="background:#9ea3ab" aria-hidden="true"></span><h3>VELOCITY ONE</h3><p>The halo car. Hybrid-electric, built in a run of 99.</p><dl><dt>Power</dt><dd>1,020 hp</dd><dt>0–100 km/h</dt><dd>2.2 s</dd><dt>Top speed</dt><dd>372 km/h</dd></dl><span class="pick" aria-hidden="true"></span></button>
 </div><a class="film" href="#film"><img src="film/one-thumb.webp" alt="" width="48" height="27">Watch the VELOCITY ONE film</a>
 <p class="note">VELOCITY GT, RS and ONE are fictional concept vehicles. Tap any model to change the car's paint.</p></section>
 <section id="engineering" class="eng"><h2>ENGINEERING</h2>
@@ -220,18 +220,17 @@ const sh=new THREE.Mesh(new THREE.PlaneGeometry(6.4,3.6),new THREE.MeshBasicMate
 const car=new THREE.Group();S.add(car);const wheels=[],paintMats=[];
 function fail(){$('#err').style.display='block';done()}
 try{
-fetch('velocity-one.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(bin=>{
+fetch('widebody-drift-coupe.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(bin=>{
 bar.style.width='55%';
 new THREE.GLTFLoader().parse(bin,'',g=>{
  const m=g.scene;
  m.traverse(o=>{if(!o.isMesh)return;o.castShadow=!mobile;
   (Array.isArray(o.material)?o.material:[o.material]).forEach(q=>{
    if(q.map)q.map.anisotropy=mobile?2:8;
-   if(/^Paint/i.test(q.name)&&paintMats.indexOf(q)<0){q.color.set(0x0b0b0e);q.metalness=.45;q.roughness=.48;q.envMapIntensity=1.25;q.needsUpdate=true;paintMats.push(q)}
+   if(/^Paint/i.test(q.name)&&paintMats.indexOf(q)<0){q.color.set(0x0b0b0e);q.metalness=.92;q.roughness=.2;q.clearcoat=1;q.clearcoatRoughness=.04;q.envMapIntensity=1.7;q.needsUpdate=true;paintMats.push(q)}
    else{if(q.envMapIntensity!==undefined)q.envMapIntensity=/^(Alloy|Chrome|Alu|Disc)/.test(q.name)?2:1.1;
    if(/^(Projector|LED)$/.test(q.name)&&q.emissive){q.emissive.set(0xe4efff);q.emissiveIntensity=2.4}
    if(q.name==='LED_Red'&&q.emissive){q.emissive.set(0xff1810);q.emissiveIntensity=3}
-   if(q.name==='Glass'){q.roughness=.12;q.metalness=.35;q.envMapIntensity=1.4}
    if(q.name==='Lamp_Amber'&&q.emissive){q.emissive.set(0xff7a10);q.emissiveIntensity=1.2}}
   })});
  m.traverse(o=>{if(/^Wheel_/.test(o.name))wheels.push(o)});
@@ -251,7 +250,7 @@ const NM=['Front','Profile','Rear','Design','Finale'],rail=$('#rail');rail.inner
 function setRail(p){let b=0,d=9;for(let i=0;i<5;i++){const x=Math.abs(p-KF[i][0]);if(x<d){d=x;b=i}}if(b!==ri){ri=b;[].forEach.call(rail.children,(e,j)=>e.classList.toggle('on',j===b));rail.lastChild.textContent=NM[b]}}
 const st={p:0},m={x:0,y:0},sm={x:0,y:0},T=new THREE.Vector3(),Q=new THREE.Vector3();
 ScrollTrigger.create({trigger:'#top',start:'top top',endTrigger:document.body,end:'bottom bottom',scrub:reduce?true:1.2,onUpdate:s=>st.p=s.progress});
-const carBtns=[...document.querySelectorAll('.car')];let carUser=false,carTimer=null,carIdx=2;
+const carBtns=[...document.querySelectorAll('.car')];let carUser=false,carTimer=null,carIdx=0;
 function pickCar(b){carBtns.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b?'true':'false')});carIdx=carBtns.indexOf(b);const c=new THREE.Color(b.dataset.c);paintMats.forEach(q=>gsap.to(q.color,{r:c.r,g:c.g,b:c.b,duration:.8}))}
 function stopCarDemo(){clearInterval(carTimer);carTimer=null}
 carBtns.forEach(b=>b.addEventListener('click',()=>{carUser=true;stopCarDemo();pickCar(b)}));
