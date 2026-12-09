@@ -23,12 +23,11 @@ fetch('widebody-drift-coupe.glb').then(r=>r.arrayBuffer()).then(bin=>new THREE.G
  const m=g.scene;
  m.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(q=>{
   if(q.map)q.map.anisotropy=16;
-  if(/^Paint/i.test(q.name)){q.color.set(0x0b0b0e);q.metalness=.6;q.roughness=.38;q.envMapIntensity=1.4}
+  if(/^Paint/i.test(q.name)){q.color.set(0x0b0b0e);q.metalness=.92;q.roughness=.2;if('clearcoat' in q){q.clearcoat=1;q.clearcoatRoughness=.04}q.envMapIntensity=1.7}
   else{if(q.envMapIntensity!==undefined)q.envMapIntensity=/^(Alloy|Chrome|Alu|Disc)/.test(q.name)?2:1.1;
   if(/^(Projector|LED)$/.test(q.name)&&q.emissive){q.emissive.set(0xe4efff);q.emissiveIntensity=2.4}
   if(q.name==='LED_Red'&&q.emissive){q.emissive.set(0xff1810);q.emissiveIntensity=3}
-  if(q.name==='Lamp_Amber'&&q.emissive){q.emissive.set(0xff7a10);q.emissiveIntensity=1.2}
-  if(/^Caliper/.test(q.name)){q.color.set(0xc41018)}}
+  if(q.name==='Lamp_Amber'&&q.emissive){q.emissive.set(0xff7a10);q.emissiveIntensity=1.2}}
  })});
  const bx=new THREE.Box3().setFromObject(m),c=bx.getCenter(new THREE.Vector3());
  m.position.set(-c.x,-bx.min.y,-c.z);S.add(m);
