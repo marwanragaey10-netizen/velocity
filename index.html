@@ -227,11 +227,11 @@ new THREE.GLTFLoader().parse(bin,'',g=>{
  m.traverse(o=>{if(!o.isMesh)return;o.castShadow=!mobile;
   (Array.isArray(o.material)?o.material:[o.material]).forEach(q=>{
    if(q.map)q.map.anisotropy=mobile?2:8;
-   if(/^Paint/i.test(q.name)&&paintMats.indexOf(q)<0){q.color.set(0x0b0b0e);q.metalness=.62;q.roughness=.36;q.envMapIntensity=1.5;q.needsUpdate=true;paintMats.push(q)}
+   if(/^Paint/i.test(q.name)&&paintMats.indexOf(q)<0){q.color.set(0x0b0b0e);q.metalness=.45;q.roughness=.48;q.envMapIntensity=1.25;q.needsUpdate=true;paintMats.push(q)}
    else{if(q.envMapIntensity!==undefined)q.envMapIntensity=/^(Alloy|Chrome|Alu|Disc)/.test(q.name)?2:1.1;
    if(/^(Projector|LED)$/.test(q.name)&&q.emissive){q.emissive.set(0xe4efff);q.emissiveIntensity=2.4}
    if(q.name==='LED_Red'&&q.emissive){q.emissive.set(0xff1810);q.emissiveIntensity=3}
-   if(q.name==='Glass'){q.roughness=.03;q.metalness=.3;q.envMapIntensity=2.2}
+   if(q.name==='Glass'){q.roughness=.12;q.metalness=.35;q.envMapIntensity=1.4}
    if(q.name==='Lamp_Amber'&&q.emissive){q.emissive.set(0xff7a10);q.emissiveIntensity=1.2}}
   })});
  m.traverse(o=>{if(/^Wheel_/.test(o.name))wheels.push(o)});
